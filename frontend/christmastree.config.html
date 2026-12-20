@@ -1,0 +1,133 @@
+<div layout="column" layout-padding ng-cloak>
+
+    <config-section cl-title="Hardware" cl-icon="chip"></config-section>
+
+    <config-note
+        ng-if="!christmastreeCtl.config.ready"
+        style="margin-bottom: 16px;"
+        cl-type="warning"
+        cl-img-src="images/hat-orientation.jpg"
+        cl-img-width="260"
+        cl-note="<strong>Watch the right-angle pins.</strong> The gold L-shaped elbow must face <em>outward</em> (outer edge of the Pi). Mounted the other way can fry the tree."
+    ></config-note>
+
+    <config-note
+        ng-if="!christmastreeCtl.config.ready"
+        style="margin-top: 8px;"
+        cl-type="warning"
+        cl-icon="alert"
+        cl-note="{{ christmastreeCtl.config.init_error || 'RGB Xmas Tree is not ready. Free GPIO12 and GPIO25 in the Gpios app (delete any input/output using them), then restart Cleep.' }}"
+    ></config-note>
+
+    <config-note
+        ng-if="christmastreeCtl.config.ready && christmastreeCtl.config.enabled"
+        cl-type="success"
+        cl-icon="pine-tree"
+        cl-note="Tree is on — mode: {{ christmastreeCtl.config.mode }}."
+    ></config-note>
+
+    <config-note
+        ng-if="christmastreeCtl.config.ready && !christmastreeCtl.config.enabled && christmastreeCtl.config.schedule_enabled"
+        cl-type="info"
+        cl-icon="calendar-clock"
+        cl-note="Tree is off; schedule is active and will turn it on at the next window."
+    ></config-note>
+
+    <config-section cl-title="Power" cl-icon="power"></config-section>
+
+    <config-buttons
+        cl-title="Manual power"
+        cl-subtitle="Overrides until the next schedule transition"
+        cl-icon="lightbulb"
+        cl-buttons="christmastreeCtl.powerButtons"
+    ></config-buttons>
+
+    <config-checkbox
+        cl-title="Restore after Cleep restart"
+        cl-subtitle="Turn the tree back on if it was on before Cleep stopped (schedule still wins when enabled)"
+        cl-model="christmastreeCtl.restorePower"
+        cl-click="christmastreeCtl.onRestorePower(value)"
+    ></config-checkbox>
+
+    <config-section cl-title="Mode" cl-icon="animation"></config-section>
+
+    <config-select
+        cl-title="Lighting mode"
+        cl-subtitle="Solid or animated patterns"
+        cl-model="christmastreeCtl.selectedMode"
+        cl-options="christmastreeCtl.modeOptions"
+        cl-btn-tooltip="Apply"
+        cl-click="christmastreeCtl.applyMode(value)"
+    ></config-select>
+
+    <config-slider
+        cl-title="Animation speed"
+        cl-subtitle="Higher is faster (ignored for solid)"
+        cl-model="christmastreeCtl.speedPct"
+        cl-min="0"
+        cl-max="100"
+        cl-on-change="christmastreeCtl.applySpeed(value)"
+    ></config-slider>
+
+    <config-section cl-title="Appearance" cl-icon="palette"></config-section>
+
+    <config-select
+        cl-title="Colour preset"
+        cl-subtitle="Quick colours for solid, twinkle and chase"
+        cl-model="christmastreeCtl.selectedPreset"
+        cl-options="christmastreeCtl.colorPresets"
+        cl-btn-tooltip="Apply"
+        cl-click="christmastreeCtl.applyPreset(value)"
+    ></config-select>
+
+    <config-color
+        cl-title="Custom colour"
+        cl-subtitle="Colour for solid, twinkle and chase"
+        cl-icon="palette"
+        cl-model="christmastreeCtl.colorHex"
+        cl-btn-icon="content-save"
+        cl-btn-tooltip="Apply"
+        cl-click="christmastreeCtl.applyColor()"
+    ></config-color>
+
+    <config-slider
+        cl-title="Brightness"
+        cl-subtitle="Global brightness (0–100%)"
+        cl-model="christmastreeCtl.brightnessPct"
+        cl-min="0"
+        cl-max="100"
+        cl-on-change="christmastreeCtl.applyBrightness(value)"
+    ></config-slider>
+
+    <config-section cl-title="Schedule" cl-icon="calendar-clock"></config-section>
+
+    <config-checkbox
+        cl-title="Enable schedule"
+        cl-subtitle="Automatically turn the tree on and off"
+        cl-model="christmastreeCtl.scheduleEnabled"
+        cl-click="christmastreeCtl.onScheduleEnabled(value)"
+    ></config-checkbox>
+
+    <config-select
+        cl-title="Active days"
+        cl-subtitle="Days when the schedule applies"
+        cl-model="christmastreeCtl.selectedDays"
+        cl-options="christmastreeCtl.dayOptions"
+        cl-btn-tooltip="Save"
+        cl-click="christmastreeCtl.applySchedule()"
+    ></config-select>
+
+    <config-time
+        cl-title="Turn on at"
+        cl-model="christmastreeCtl.timeOn"
+        cl-click="christmastreeCtl.applySchedule()"
+    ></config-time>
+
+    <config-time
+        cl-title="Turn off at"
+        cl-subtitle="May be after midnight for overnight windows"
+        cl-model="christmastreeCtl.timeOff"
+        cl-click="christmastreeCtl.applySchedule()"
+    ></config-time>
+
+</div>

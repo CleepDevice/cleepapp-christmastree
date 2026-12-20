@@ -1,0 +1,95 @@
+{
+    "icon": "pine-tree",
+    "global": {
+        "js": ["christmastree.service.js"],
+        "html": [],
+        "css": []
+    },
+    "config": {
+        "js": ["christmastree.config.js"],
+        "html": ["christmastree.config.html"],
+        "css": []
+    },
+    "widgets": {
+        "rgbxmastree": {
+            "header": {
+                "icon": "pine-tree"
+            },
+            "content": {
+                "layout": {
+                    "align": "center center"
+                },
+                "items": [
+                    {
+                        "icon": "pine-tree",
+                        "style": "md-accent icon-lg",
+                        "condition": {
+                            "attr": "on",
+                            "operator": "===",
+                            "value": true
+                        }
+                    },
+                    {
+                        "icon": "pine-tree",
+                        "style": "icon-lg",
+                        "condition": {
+                            "attr": "on",
+                            "operator": "===",
+                            "value": false
+                        }
+                    },
+                    {
+                        "attr": "on",
+                        "trueLabel": "ON",
+                        "falseLabel": "OFF"
+                    },
+                    {
+                        "attr": "mode"
+                    }
+                ]
+            },
+            "footer": [
+                {
+                    "type": "button",
+                    "icon": "lightbulb-on",
+                    "tooltip": "Turn on",
+                    "style": "md-primary",
+                    "action": {
+                        "command": "on",
+                        "to": "christmastree"
+                    },
+                    "condition": {
+                        "attr": "on",
+                        "operator": "===",
+                        "value": false
+                    }
+                },
+                {
+                    "type": "button",
+                    "icon": "lightbulb-off",
+                    "tooltip": "Turn off",
+                    "style": "md-accent",
+                    "action": {
+                        "command": "off",
+                        "to": "christmastree"
+                    },
+                    "condition": {
+                        "attr": "on",
+                        "operator": "===",
+                        "value": true
+                    }
+                },
+                {
+                    "type": "text",
+                    "icon": "calendar-clock",
+                    "tooltip": "Schedule enabled",
+                    "condition": {
+                        "attr": "schedule_enabled",
+                        "operator": "===",
+                        "value": true
+                    }
+                }
+            ]
+        }
+    }
+}
